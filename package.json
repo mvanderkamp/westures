@@ -1,6 +1,6 @@
 {
   "name": "westures",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Robust n-pointer multitouch gesture detection library for JavaScript",
   "author": "Michael van der Kamp <mvanderkamp.catchy748@simplelogin.com>",
   "keywords": [
