@@ -3,7 +3,7 @@
 [![Node.js CI](https://github.com/mvanderkamp/westures/actions/workflows/node.js.yml/badge.svg)](https://github.com/mvanderkamp/westures/actions/workflows/node.js.yml)
 [![Coverage Status](https://coveralls.io/repos/github/mvanderkamp/westures/badge.svg?branch=main)](https://coveralls.io/github/mvanderkamp/westures?branch=main)
 [![Latest release on npm](https://img.shields.io/npm/v/westures?label=latest%20release)](https://www.npmjs.com/package/westures)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/mvanderkamp/westures/blob/main/LICENSE)
 
 Westures is a robust multitouch gesture engine for JavaScript. Each gesture is
 capable of working seamlessly as touch points are added and removed, with no
