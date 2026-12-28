@@ -29,6 +29,7 @@ Run the same checks used by CI before opening a pull request:
 npm run build
 npm run lint
 npm test
+npm run test:coverage
 ```
 
 Additional useful commands:

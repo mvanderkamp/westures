@@ -10,6 +10,7 @@ docs
 
 # test related
 test
+coverage
 
 # development assist files
 Makefile
