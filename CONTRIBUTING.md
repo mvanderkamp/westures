@@ -45,8 +45,8 @@ npm run docs
 - Keep changes focused and update tests when behavior changes.
 - Update `CHANGELOG.md` for notable user-facing, maintenance, or security
   changes.
-- Regenerate the tracked `docs/` output with `npm run docs` when public JSDoc
-  changes.
+- Regenerate the `docs/` output with `npm run docs` when public JSDoc changes;
+  generated documentation is deployed to `gh-pages` and is not tracked here.
 - Update the `core` submodule deliberately when a change depends on
   westures-core.
 - Open a pull request using the repository's pull request template.
@@ -75,8 +75,10 @@ and release tag refer to the same source.
 1. Create a release preparation branch from `main`.
 2. Update `package.json`, `package-lock.json`, `CHANGELOG.md`, and the `core`
    submodule reference when needed.
-3. Regenerate the distribution and documentation with `npm run build` and
-   `npm run docs`.
+3. Regenerate the distribution with `npm run build` and verify documentation
+   generation with `npm run docs`. Do not commit generated `docs/` output for
+   a release; the release workflow regenerates it from the tag and deploys it
+   to `gh-pages`.
 4. Commit the release preparation changes and open a pull request.
 5. Merge the pull request into `main`.
 6. Check out the merged `main` commit locally and verify the working tree is
