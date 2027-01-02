@@ -7,6 +7,7 @@
       hooks run.
     - Listen for `lostpointercapture` and `visibilitychange` to cancel active
       gestures when pointer capture is lost or the document becomes hidden.
+- Clear retained multi-tap state when a tap input is cancelled.
 
 ## 1.1.2
 

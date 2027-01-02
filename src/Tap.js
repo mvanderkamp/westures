@@ -90,6 +90,10 @@ class Tap extends Gesture {
     this.taps = []; // Critical! Used taps need to be cleared!
     return { centroid, ...centroid };
   }
+
+  cancel() {
+    this.taps = [];
+  }
 }
 
 Tap.DEFAULTS = Object.freeze({
