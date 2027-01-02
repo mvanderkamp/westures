@@ -7,6 +7,7 @@
       hooks run.
     - Listen for `lostpointercapture` and `visibilitychange` to cancel active
       gestures when pointer capture is lost or the document becomes hidden.
+- Prevent invalid pinch scales when pointers begin at the same position.
 
 ## 1.1.2
 
