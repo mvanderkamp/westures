@@ -73,9 +73,11 @@ class Pinch extends Gesture {
    * @param {State} state - current input state.
    */
   restart(state) {
-    this.previous = state.activePoints.length === 0
-      ? 0
-      : state.centroid.averageDistanceTo(state.activePoints);
+    if (state.activePoints.length === 0) {
+      this.previous = 0;
+    } else {
+      this.previous = state.centroid.averageDistanceTo(state.activePoints);
+    }
     this.outgoing.restart();
   }
 
