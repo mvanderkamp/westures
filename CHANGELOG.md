@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.1.3
+
 - Update `westures-core` to v1.3.2:
     - Ensure cancel events update input phases and state fields before cancel
       hooks run.
