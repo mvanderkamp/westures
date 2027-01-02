@@ -294,6 +294,24 @@ describe('Tap', () => {
         // input 1 should now be cleared, input 2 should be recognized
         expect(tap.end(state)).toMatchObject({ x: 2, y: 3 });
       });
+
+      test('Cancelling clears retained taps', () => {
+        const tap = new Tap(element, handler, {
+          numTaps:   2,
+          maxDelay: 250,
+        });
+
+        add_event(0, 'start', 0, 0);
+        add_event(0, 'end',   2, 4);
+        expect(tap.end(state)).toBeNull();
+
+        tap.cancel(state);
+        state.clearEndedInputs();
+
+        add_event(1, 'start', 0, 0, 100);
+        add_event(1, 'end',   4, 6, 150);
+        expect(tap.end(state)).toBeNull();
+      });
     });
   });
 });
