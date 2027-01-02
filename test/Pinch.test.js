@@ -79,17 +79,70 @@ describe('Pinch', () => {
         expect(pinch.start(state)).toBeFalsy();
         expect(pinch.move(move_state).scale).toBeCloseTo(expected);
       });
+
+      test('Suppresses updates while the previous distance is zero', () => {
+        const coincident = new Point2D(5, 5);
+        const coincidentState = {
+          centroid:     coincident,
+          activePoints: [coincident, coincident],
+        };
+
+        pinch.start(coincidentState);
+        expect(pinch.move(coincidentState)).toBeNull();
+      });
+
+      test('Reinitializes the baseline before a non-zero scale', () => {
+        const coincident = new Point2D(5, 5);
+        const coincidentState = {
+          centroid:     coincident,
+          activePoints: [coincident, coincident],
+        };
+        const separated = [new Point2D(4, 5), new Point2D(6, 5)];
+        const separatedState = {
+          centroid:     Point2D.centroid(separated),
+          activePoints: separated,
+        };
+
+        pinch.start(coincidentState);
+        expect(pinch.move(separatedState)).toBeNull();
+        const baseline = separatedState.centroid.averageDistanceTo(separated);
+        expect(pinch.previous).toBe(baseline);
+
+        const moved = [new Point2D(3, 5), new Point2D(7, 5)];
+        const movedState = {
+          centroid:     Point2D.centroid(moved),
+          activePoints: moved,
+        };
+        const expected = movedState.centroid.averageDistanceTo(moved) /
+          pinch.previous;
+
+        expect(pinch.move(movedState).scale).toBeCloseTo(expected);
+      });
     });
 
     describe('end(state)', () => {
       test('Returns null', () => {
         expect(pinch.end(state)).toBeFalsy();
       });
+
+      test('Handles an empty final state', () => {
+        pinch.start(state);
+        expect(() => pinch.end({ centroid: null, activePoints: [] }))
+          .not.toThrow();
+        expect(pinch.previous).toBe(0);
+      });
     });
 
     describe('cancel(state)', () => {
       test('Returns null', () => {
         expect(pinch.cancel(state)).toBeFalsy();
+      });
+
+      test('Handles an empty final state', () => {
+        pinch.start(state);
+        expect(() => pinch.cancel({ centroid: null, activePoints: [] }))
+          .not.toThrow();
+        expect(pinch.previous).toBe(0);
       });
     });
   });
